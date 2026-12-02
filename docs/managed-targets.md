@@ -98,7 +98,7 @@ Huawei Cloud RDS targets require the project identifier in addition to region, i
 
 ## Database Name and Discovery
 
-For managed targets, enter the database name explicitly. Automatic database discovery may not be available for cloud platform flows.
+For managed targets, enter the database name explicitly. Database discovery is not available for cloud platforms: `logstag-agent configure` asks for the database name, and `logstag-agent discover` skips these targets.
 
 Use the same `db_name` conventions as other targets:
 

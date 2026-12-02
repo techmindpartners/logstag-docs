@@ -172,6 +172,8 @@ db_name = "0"
 
 Configure only targets that the agent host can reach. If targets live in separate network zones, deploy separate agents closer to those databases.
 
+To add targets for databases created later on servers the agent already monitors, run `logstag-agent discover`. See [Add New Databases](./operations/add-new-databases.md). When you add targets with `logstag-agent configure` and choose to keep the existing targets, it leaves out databases that a target already monitors, and it never replaces a target that has the same name. Unlike `discover`, `configure` writes the whole file again, so comments in the file are lost.
+
 ## Apply Configuration Changes
 
 The agent validates its configuration at startup. Restart the service to apply changes.

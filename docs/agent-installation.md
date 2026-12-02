@@ -202,6 +202,8 @@ The quickest way to configure the agent is the interactive `configure` command, 
 
 Add `--channel <channel>` to set the release channel during configuration. The command walks through the Logstag service URL, API key, and target setup interactively.
 
+To add databases that were created later on a server the agent already monitors, use `logstag-agent discover` instead. It reuses the saved logins and keeps the configuration file as it is. See [Add New Databases](./operations/add-new-databases.md).
+
 Manual configuration is also available:
 
 1. Open the agent configuration file for your deployment mode.

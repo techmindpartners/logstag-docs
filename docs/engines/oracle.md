@@ -21,6 +21,8 @@ Use a dedicated monitoring user with read-only visibility into Oracle operationa
 
 For multitenant deployments, configure one target per monitored PDB. Connect to the CDB root only when that is an explicit operational decision for your environment.
 
+To add PDBs that were created later, run `logstag-agent discover` on the agent host. It asks for a CDB root login (`SYSTEM`, or a common user with `CONTAINER_DATA=ALL`) to list the PDBs, and does not save that login. See [Add New Databases](../operations/add-new-databases.md#oracle).
+
 ## Target Configuration
 
 Add an Oracle target entry to the agent configuration.
