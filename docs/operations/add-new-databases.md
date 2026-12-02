@@ -97,6 +97,7 @@ A standalone Oracle database (not a CDB) has no PDBs, so there is nothing to fin
 | SQL Server with a case-sensitive server collation | Two databases whose names differ only in case (`Sales` and `sales`) count as one, so the second one is not offered. Add it by hand. |
 | Two servers behind one shared address, such as a cloud gateway | Both servers count as one, so the command lists the databases of only one of them. Add targets for the other server by hand. |
 | One Oracle CDB reached through two addresses, such as a RAC SCAN name and a node address | The command checks each address on its own, so a PDB monitored through one address can be listed as new under the other. Check the list before you save. |
+| An Oracle CDB whose targets all log in to the CDB root | The command lists its PDBs but does not offer them. In Logstag, the first PDB target would take over the root target's database and its history. Contact Logstag support before you add PDB targets to this agent. |
 
 ## Undo a Run
 
@@ -129,3 +130,4 @@ Restart-Service "Logstag Agent"
 | `could not connect to service ... as ...` | Oracle: the root service name, username, or password is wrong. |
 | `not open (MOUNTED)` | Oracle: open the PDB, then run the command again. |
 | `a standalone database (not a CDB)` | Oracle: there are no PDBs to find on that server. |
+| `every target logs in to the CDB root, so its PDBs ... are not offered` | Oracle: see [What the Command Does Not Do](#what-the-command-does-not-do). |
