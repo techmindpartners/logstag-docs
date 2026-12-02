@@ -157,6 +157,7 @@ const sidebars: SidebarsConfig = {
         "operations/troubleshooting",
         "operations/agent-logs",
         "operations/upgrades",
+        "operations/add-new-databases",
         "operations/performance-and-interval-tuning",
       ],
     },
