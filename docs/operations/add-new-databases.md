@@ -8,6 +8,7 @@ When new databases are created on a server the agent already monitors, add them 
 
 ## Before You Start
 
+- The command is in agent version 1.0.143 and later. Check the version with `logstag-agent --version`. Update an older agent first; see [Upgrades](./upgrades.md).
 - Run the command on the agent host: with `sudo` on Linux, or from an Administrator PowerShell on Windows. Saved passwords are encrypted for that host, and the command writes the agent configuration file.
 - The monitoring login must be able to connect to the new databases. Give it the same access it has on the databases it already monitors. See the setup page of each engine.
 - For Oracle, have a login to the CDB root ready. See [Oracle](#oracle) below.
