@@ -31,7 +31,7 @@ Use a stable target name that identifies the environment and SQL Server target c
 | --- | --- |
 | SQL Server login | Connecting to the SQL Server instance. |
 | Database user | Connecting to the monitored database. |
-| `VIEW SERVER STATE` | Session activity, requests, connections, waits, performance counters, and server-level runtime visibility. |
+| `VIEW SERVER STATE` | Session activity, requests, connections, waits, performance counters, free space of the disks under the database files, and server-level runtime visibility. |
 | `VIEW DATABASE STATE` | Database-level runtime metadata and Query Store visibility. |
 | Metadata visibility | Schemas, tables, columns, indexes, procedures, views, functions, permissions, users, and roles visible to the monitoring user. |
 | Availability Groups visibility | Availability Group state and replica metadata when Always On monitoring is expected. |
