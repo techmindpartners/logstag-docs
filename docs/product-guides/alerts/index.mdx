@@ -180,6 +180,8 @@ Alerts use both a detailed state and a simplified lifecycle state.
 
 When an active alert is detected again, Logstag updates the existing alert instead of creating a duplicate. If a pending-resolution alert is detected again, it can return to an active or escalated lifecycle state.
 
+An alert that Logstag closed automatically reopens when its condition comes back within 6 hours, instead of creating a new alert. Within 60 minutes it continues as the same occurrence; later, it reopens as a new occurrence and its start time is reset. An acknowledged alert stays acknowledged when it reopens. Outage alerts, such as an unreachable database or data that stopped arriving, reopen only within 60 minutes: an outage after that is a new alert.
+
 ## Assignment And Acknowledgement
 
 Alerts can be assigned to users where user assignment is enabled.

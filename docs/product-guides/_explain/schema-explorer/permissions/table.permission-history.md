@@ -11,6 +11,7 @@ A log of permission changes on this schema: grants, revokes, and role membership
 ### How it's calculated
 
 - History is derived by comparing consecutive permission snapshots, so a change is detected once the next snapshot lands, within about 10 minutes on PostgreSQL and MongoDB, up to 4 hours on SQL Server and Oracle with default intervals. The timestamp is the detection time, not the exact moment the statement ran.
+- A database's first permission snapshot is the starting point: the principals and grants it lists were there before Logstag looked, so they are not shown as grants.
 - The section always renders, even when empty, so an empty log means no recorded changes.
 
 ### Reading it

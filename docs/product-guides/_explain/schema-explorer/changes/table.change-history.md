@@ -12,6 +12,7 @@ Every structural change detected in the selected schema and window, newest first
 ### How it's calculated
 
 - Changes are derived by comparing consecutive schema inventory snapshots, so detection lags collection: within about 10 minutes on PostgreSQL and MongoDB, up to 4 hours on SQL Server and Oracle with default intervals.
+- A database's first snapshot with at least one object is the starting point: the objects it lists were there before Logstag looked, so they are not shown as Added. Changes are listed from the next snapshot on. The same goes for a PostgreSQL schema the agent's login could not read before (no USAGE) once a grant makes it readable.
 - **Oracle rows are aggregates**: Oracle inventory is collected as object counts per owner and type, so a row like `HR.TABLE` means the count of HR's tables changed. The object-name filter does not apply to Oracle.
 - Very broad windows are capped at 5,000 change records; when the cap is hit, narrow the window for an exact set.
 
