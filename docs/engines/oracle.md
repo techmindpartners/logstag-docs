@@ -12,12 +12,14 @@ Use a dedicated monitoring user with read-only visibility into Oracle operationa
 
 | Area | Support |
 | --- | --- |
-| Oracle version | Oracle Database 19c and later is recommended. |
+| Oracle version | Oracle Database 19c and later. |
 | Single instance | Supported. |
 | Multitenant | Supported by connecting the agent directly to the monitored PDB. |
 | Data Guard | Supported where the required Data Guard metadata is visible. |
 | Oracle RAC | Requires separate deployment validation. |
 | AWR | Not used as a required monitoring source. |
+
+On an older version, the connection test fails its `database_version` check. Logstag still collects the data that version offers, but some data will be missing.
 
 For multitenant deployments, configure one target per monitored PDB. Connect to the CDB root only when that is an explicit operational decision for your environment.
 

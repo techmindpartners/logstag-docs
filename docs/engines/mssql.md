@@ -8,6 +8,12 @@ Logstag monitors Microsoft SQL Server through server and database metadata, dyna
 
 Use a dedicated monitoring login that can connect to the monitored database and read operational metadata without owning application schemas or application data.
 
+## Supported Versions
+
+SQL Server 2017 and later.
+
+On an older version, the connection test fails its `database_version` check. Logstag still collects the data that version offers, but some data will be missing.
+
 ## Target Configuration
 
 Add a target entry to the agent configuration.
