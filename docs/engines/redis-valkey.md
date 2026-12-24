@@ -13,11 +13,13 @@ Use a dedicated monitoring user when ACLs are enabled. The user needs read-only 
 | Area | Support |
 | --- | --- |
 | Redis | Redis 7.0 and later. |
-| Valkey | Valkey 8.0 and later. |
+| Valkey | Valkey 7.2 and later. |
 | Standalone | Supported. |
 | Replication | Supported for primary and replica role visibility. |
 | Redis Cluster | Requires separate deployment validation. |
 | Sentinel | Requires separate deployment validation. |
+
+On an older version, the connection test fails its `database_version` check. Logstag still collects the data that version offers, but some data will be missing.
 
 For clustered Redis or Sentinel environments, monitor each supported Redis or Valkey node according to the deployment guidance approved for that environment.
 

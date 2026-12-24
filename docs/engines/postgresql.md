@@ -8,6 +8,12 @@ Logstag monitors PostgreSQL through system statistics views, catalog metadata, r
 
 Use a dedicated monitoring user instead of a personal administrator account or application user.
 
+## Supported Versions
+
+PostgreSQL 13 and later.
+
+On an older version, the connection test fails its `database_version` check. Logstag still collects the data that version offers, but some data will be missing.
+
 ## Supported Target Configuration
 
 ```toml
@@ -25,7 +31,7 @@ For AWS RDS or Huawei Cloud RDS, set `platform` to the relevant managed platform
 
 ## Access Model
 
-For PostgreSQL 10 and later, `pg_monitor` is the recommended starting point. It gives the monitoring user read access to PostgreSQL statistics and settings without requiring superuser privileges.
+`pg_monitor` is the recommended starting point. It gives the monitoring user read access to PostgreSQL statistics and settings without requiring superuser privileges.
 
 Logstag also needs schema visibility for the schemas you want represented in schema, table, index, function, sequence, and permission views.
 
@@ -93,6 +99,12 @@ Create the extension in each monitored database where query statistics should be
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+```
+
+Query statistics need version 1.8 or later of the extension. `pg_upgrade` keeps the old version, so after a major upgrade run this in each monitored database:
+
+```sql
+ALTER EXTENSION pg_stat_statements UPDATE;
 ```
 
 The extension records normalized query text and execution statistics. Treat query statistics as sensitive operational metadata.
@@ -183,4 +195,4 @@ If PostgreSQL data does not appear:
 - Confirm `pg_stat_statements` is installed and loaded if query statistics are expected.
 - Confirm the agent was restarted after configuration changes.
 
-If only query statistics are missing, focus on `pg_stat_statements` installation, `shared_preload_libraries`, database-level extension creation, and PostgreSQL restart status.
+If only query statistics are missing, focus on `pg_stat_statements` installation and version, `shared_preload_libraries`, database-level extension creation, and PostgreSQL restart status.

@@ -8,6 +8,12 @@ Logstag monitors MongoDB through server commands, database statistics, collectio
 
 Use a dedicated monitoring user with read access to MongoDB operational metadata. Keep this user separate from application users and without write access to application collections.
 
+## Supported Versions
+
+MongoDB 5.0 and later. The agent cannot connect to versions before 4.4.
+
+On version 4.4, the connection test fails its `database_version` check. Logstag still collects the data it offers, but some data will be missing.
+
 ## Target Configuration
 
 Add a target entry to the agent configuration.
