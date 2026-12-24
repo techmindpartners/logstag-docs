@@ -101,7 +101,7 @@ Create the extension in each monitored database where query statistics should be
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 ```
 
-Query statistics need version 1.8 or later of the extension. `pg_upgrade` keeps the old version, so after a major upgrade run this in each monitored database:
+Query statistics need version 1.11 or later of the extension on PostgreSQL 17 and later, and version 1.8 or later on PostgreSQL 13 to 16. `pg_upgrade` keeps the old version, so after a major upgrade run this in each monitored database:
 
 ```sql
 ALTER EXTENSION pg_stat_statements UPDATE;

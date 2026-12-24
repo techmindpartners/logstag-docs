@@ -10,7 +10,7 @@ Use a dedicated monitoring login that can connect to the monitored database and 
 
 ## Supported Versions
 
-SQL Server 2016 and later.
+SQL Server 2017 and later.
 
 On an older version, the connection test fails its `database_version` check. Logstag still collects the data that version offers, but some data will be missing.
 
